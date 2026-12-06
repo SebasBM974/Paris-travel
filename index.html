@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#17213B">
+
+    <title>Una noche en París ♥</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="presentation">
+            <h1>Una noche en París</h1>
+            <p>Un viaje, una ciudad y un momento inolvidable.</p>
+        </header>
+
+
+        <!-- ESCENARIO DEL VIDEOJUEGO -->
+
+        <section class="scene" id="scene">
+
+            <canvas
+                id="gameCanvas"
+                width="640"
+                height="360"
+                aria-label="Una pareja navega en un velero por el río Sena en París">
+            </canvas>
+
+
+            <!-- MENSAJE DE LA PAREJA -->
+
+            <div class="speech-bubble" id="speechBubble">
+
+                <span class="bubble-decoration">♥</span>
+
+                <p id="dialogueText"></p>
+
+                <span class="bubble-tail"></span>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTROLES -->
+
+        <section class="controls">
+
+            <div class="buttons">
+
+                <button id="startButton">
+                    Comenzar viaje ♥
+                </button>
+
+                <button id="resetButton">
+                    Reiniciar
+                </button>
+
+            </div>
+
+            <p id="status" aria-live="polite">
+                Esperando el comienzo del viaje...
+            </p>
+
+        </section>
+
+
+        <footer>
+            Una noche, dos corazones y París.
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

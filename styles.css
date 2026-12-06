@@ -1,0 +1,312 @@
+
+/* ==========================================
+   CONFIGURACIÓN GENERAL
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    padding: 25px 15px;
+
+    background: #171E35;
+    color: #F8E9CB;
+
+    font-family: 'Courier New', monospace;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: auto;
+
+    text-align: center;
+}
+
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.presentation {
+    margin-bottom: 25px;
+}
+
+.presentation h1 {
+    margin-bottom: 10px;
+
+    font-size: 30px;
+    color: #F4D69A;
+
+    text-shadow: 3px 3px #654B62;
+}
+
+.presentation p {
+    color: #C6CBE0;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   ESCENARIO
+========================================== */
+
+.scene {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background: #202B49;
+
+    border: 4px solid #55536C;
+    border-radius: 3px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+#gameCanvas {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+
+/* ==========================================
+   BURBUJA DE DIÁLOGO
+========================================== */
+
+.speech-bubble {
+    position: absolute;
+
+    top: 42%;
+    left: 70%;
+
+    width: min(280px, 42%);
+
+    padding: 15px 17px;
+
+    transform: translate(-50%, 15px);
+
+    background: #FFF0CC;
+    color: #39324A;
+
+    border: 3px solid #97765D;
+
+    box-shadow:
+        5px 5px 0 rgba(0, 0, 0, 0.35);
+
+    z-index: 5;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.speech-bubble.show {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translate(-50%, 0);
+}
+
+.speech-bubble p {
+    font-size: 12px;
+    line-height: 1.6;
+
+    font-weight: bold;
+
+    overflow-wrap: anywhere;
+}
+
+.bubble-decoration {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #CE7595;
+    font-size: 16px;
+}
+
+.bubble-tail {
+    position: absolute;
+
+    bottom: -12px;
+    left: 48%;
+
+    width: 18px;
+    height: 18px;
+
+    background: #FFF0CC;
+
+    border-right: 3px solid #97765D;
+    border-bottom: 3px solid #97765D;
+
+    transform: rotate(45deg);
+}
+
+
+/* ==========================================
+   CONTROLES
+========================================== */
+
+.controls {
+    max-width: 650px;
+
+    margin: 30px auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+button {
+    padding: 13px 22px;
+
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    font-weight: bold;
+
+    border: 3px solid #403A58;
+    border-radius: 2px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        filter 0.2s;
+}
+
+#startButton {
+    background: #D98BA9;
+    color: #292039;
+}
+
+#resetButton {
+    background: #52658D;
+    color: white;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+#status {
+    color: #C6CBE0;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   PIE DE PÁGINA
+========================================== */
+
+footer {
+    margin-top: 25px;
+
+    color: #A6ABC1;
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   ADAPTACIÓN A MÓVILES
+========================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px 8px;
+    }
+
+    .presentation h1 {
+        font-size: 23px;
+    }
+
+    .presentation p {
+        font-size: 12px;
+    }
+
+    .speech-bubble {
+        width: 40%;
+        padding: 7px;
+
+        border-width: 2px;
+    }
+
+    .speech-bubble p {
+        font-size: 9px;
+    }
+
+    .bubble-decoration {
+        font-size: 11px;
+    }
+
+    .bubble-tail {
+        width: 12px;
+        height: 12px;
+
+        bottom: -8px;
+
+        border-width: 0 2px 2px 0;
+    }
+
+    button {
+        padding: 11px 14px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .speech-bubble {
+        transition: none;
+    }
+
+    button {
+        transition: none;
+    }
+
+}
